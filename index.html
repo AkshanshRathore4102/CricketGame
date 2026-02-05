@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hand Cricket – Infinite Overs</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to right, #e3f2fd, #ffffff);
+        text-align: center;
+    }
+
+    header {
+        background: #1e88e5;
+        color: white;
+        padding: 25px;
+    }
+
+    .game-box {
+        background: white;
+        max-width: 540px;
+        margin: 30px auto;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .score {
+        font-size: 24px;
+        margin: 12px 0;
+        font-weight: bold;
+    }
+
+    .hands {
+        display: flex;
+        justify-content: space-around;
+        font-size: 70px;
+        margin: 20px 0;
+    }
+
+    .label {
+        font-size: 16px;
+        font-weight: bold;
+    }
+
+    .buttons button {
+        padding: 12px 20px;
+        margin: 8px;
+        font-size: 18px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        background: #1e88e5;
+        color: white;
+        transition: transform 0.2s, background 0.2s;
+    }
+
+    .buttons button:hover {
+        transform: scale(1.1);
+        background: #1565c0;
+    }
+
+    .message {
+        font-size: 20px;
+        margin-top: 15px;
+        min-height: 32px;
+        font-weight: bold;
+    }
+
+    footer {
+        margin-top: 30px;
+        padding: 10px;
+        background: #e3f2fd;
+        font-size: 14px;
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🏏 Hand Cricket Game</h1>
+    <p>Infinite Overs • Play Until You're OUT</p>
+</header>
+
+<div class="game-box">
+
+    <div class="score">Runs: <span id="runs">0</span></div>
+
+    <div class="hands">
+        <div>
+            <div class="label">You</div>
+            <div id="playerHand">✊</div>
+        </div>
+        <div>
+            <div class="label">Bowler</div>
+            <div id="bowlerHand">✊</div>
+        </div>
+    </div>
+
+    <div class="buttons">
+        <button onclick="play(0)">0</button>
+        <button onclick="play(1)">1</button>
+        <button onclick="play(2)">2</button>
+        <button onclick="play(4)">4</button>
+        <button onclick="play(6)">6</button>
+    </div>
+
+    <div class="message" id="msg">Game Start! Choose your shot.</div>
+
+</div>
+
+<footer>
+    <p>Hand Cricket | Infinite Overs | HTML • CSS • JavaScript</p>
+</footer>
+
+<script>
+    let runs = 0;
+    let gameOver = false;
+
+    const handEmojis = {
+        0: "✊",
+        1: "☝️",
+        2: "✌️",
+        4: "🖖",
+        6: "🖐️"
+    };
+
+    const options = [0, 1, 2, 4, 6];
+
+    function play(playerRun) {
+        if (gameOver) return;
+
+        const bowlerRun = options[Math.floor(Math.random() * options.length)];
+
+        document.getElementById("playerHand").innerText = handEmojis[playerRun];
+        document.getElementById("bowlerHand").innerText = handEmojis[bowlerRun];
+
+        if (playerRun === bowlerRun) {
+            document.getElementById("msg").innerText =
+                "❌ OUT! Both showed " + playerRun + 
+                ". Final Score: " + runs;
+            gameOver = true;
+        } else {
+            runs += playerRun;
+            document.getElementById("runs").innerText = runs;
+            document.getElementById("msg").innerText =
+                "You: " + playerRun + " | Bowler: " + bowlerRun;
+        }
+    }
+</script>
+
+</body>
+</html>
+
+
+
